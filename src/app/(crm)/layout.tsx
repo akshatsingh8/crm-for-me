@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
+import { getPhoneVisibility } from "@/lib/settings";
 import { BrandCredit } from "../brand-credit";
 import { logoutAction } from "./actions";
 import { CrmNavLinks } from "./nav-links";
+import { PhoneVisibilityProvider } from "./phone-visibility";
 
 export default async function CrmLayout({ children }: { children: React.ReactNode }) {
   await requireAuth();
+  const showPhones = await getPhoneVisibility();
 
   return (
     <div className="app-shell">
@@ -21,7 +24,9 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
           <button className="nav-button" type="submit">Log out</button>
         </form>
       </aside>
-      <main className="content">{children}</main>
+      <main className="content">
+        <PhoneVisibilityProvider showPhones={showPhones}>{children}</PhoneVisibilityProvider>
+      </main>
     </div>
   );
 }
